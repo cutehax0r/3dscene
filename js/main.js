@@ -1,15 +1,15 @@
 import * as THREE from "three";
 // import { ClusteredLighting } from "three/addons/lighting/ClusteredLighting.js";
-import GUI from "lil-gui";
 import { makeWorld } from "./world.js";
-import { renderer, canvas, hdrCapable } from "./renderer.js";
+import { renderer, canvas } from "./renderer.js";
 import { makeCamera } from "./camera.js";
 import { makeGI } from "./gi.js";
 import { makePost } from "./post.js";
+import { makeGUI } from "./gui.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
-const { lighta, lightb } = makeWorld(scene)
+const { lighta, lightb } = makeWorld(scene)  // TODO: unyuck
 
 await renderer.init()
 // TODO: make these load from the scene. They have to be placed 'by hand' otherwise rooms will leak
@@ -28,13 +28,5 @@ renderer.setAnimationLoop(() => {
   pipeline.render()
 })
 
-// a small debug gui
-const gui = new GUI()
-gui.add(lighta, "intensity", 0, 10).name("light a").onFinishChange(startBake)
-gui.add(lightb, "intensity", 0, 10).name("light b").onFinishChange(startBake)
-if (hdrCapable) {
-  const display = { hdr: true }
-  gui.add(display, "hdr").name("hdr output").onChange((on) => {
-    setHdr(on)
-  })
-}
+// TODO: unyuck. There has got to be a better way to do all this.
+makeGUI({ lighta, lightb, startBake, setHdr })

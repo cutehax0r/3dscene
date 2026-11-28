@@ -14,14 +14,17 @@ import { hdrCapable } from "./renderer.js";
 // and all the future stuff that is coming (skyboxes, sound options, etc)
 //
 // For now you just have to pass in all the stuff that you to control with the UI
+// maybe just pass in the whole renderer?
 
 export function makeGUI({ lighta, lightb, startBake, setHdr }) {
   const gui = new GUI()
-  gui.add(lighta, "intensity", 0, 10).name("light a").onFinishChange(startBake)
-  gui.add(lightb, "intensity", 0, 10).name("light b").onFinishChange(startBake)
-  if (hdrCapable) {
-    const display = { hdr: true }
-    gui.add(display, "hdr").name("hdr output").onChange(setHdr)
-  }
+  const lightFolder = gui.addFolder("Lights")
+
+  lightFolder.add(lighta, "intensity", 0, 10).name("light a").onFinishChange(startBake)
+  lightFolder.add(lightb, "intensity", 0, 10).name("light b").onFinishChange(startBake)
+
+  const renderOpts = { hdr: true }
+  const renderFolder = gui.addFolder("Render").close()
+  renderFolder.add(renderOpts, "hdr").name("hdr output").onChange(setHdr)
   return gui
 }

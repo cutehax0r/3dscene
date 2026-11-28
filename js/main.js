@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { LightProbeGrid } from "three/addons/lighting/LightProbeGrid.js";
 import { max, exp, pass, mrt, normalView, builtinAOContext, screenUV, uniform, mix, convertToTexture, vec4, float, smoothstep, color, vec3 } from "three/tsl";
 import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { denoise } from "three/addons/tsl/display/DenoiseNode.js";
@@ -10,52 +9,21 @@ import GUI from "lil-gui";
 import { makeWorld } from "./world.js";
 import { renderer, canvas, hdrCapable, sdrToneMapping } from "./renderer.js";
 import { makeCamera } from "./camera.js";
+import { makeGI } from "./gi.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
 const { lighta, lightb } = makeWorld(scene)
 
-// global illumination
+// global illumion
 await renderer.init()
+// TODO: make these load from the scene. They have to be placed 'by hand' otherwise rooms will leak
+// into each-other through walls.
 const probeconf = [
   {loc: [-1.55, 1.3, 0], size: [2.9, 1.1, 3.2], count: [6, 3, 5], bakerate: 0.5, bounces: 1}, // room 1
   {loc: [1.55, 1.3, 0], size: [2.9, 1.1, 3.2], count: [6, 3, 5], bakerate: 0.5, bounces: 1} // room 2
 ]
-const probes = probeconf.map((grid) => {
-  const g = new LightProbeGrid(...grid.size, ...grid.count)
-  g.position.set(...grid.loc)
-  g.bake(renderer, scene, { cubemapSize: 8, near: 0.05, far: 10, bounces: grid.bounces })
-  return g
-})
-probes.forEach((g) => scene.add(g))
-
-const bakeJobs = probeconf.map(() => ({ running: false, pass: 0, next: 0 }))
-
-function startBake() {
-  bakeJobs.forEach((job) => Object.assign(job, { running: true, pass: 0, next: 0 }))
-}
-
-function stepBake() {
-  if (!bakeJobs.some((job) => job.running)) return
-  probeconf.forEach((conf, i) => {
-    const job = bakeJobs[i]
-    if (!job.running) return
-    const totalProbes = conf.count[0] * conf.count[1] * conf.count[2]
-    const count = Math.min(Math.max(1, Math.floor(conf.bakerate * totalProbes)), totalProbes - job.next)
-    probes.forEach((g) => g.visible = false)
-    probes[i].bake(renderer, scene, { cubemapSize: 8, near: 0.05, far: 10, start: job.next, count, pass: job.pass })
-    probes.forEach((g) => g.visible = true)
-
-    job.next += count
-    if (job.next >= totalProbes) {
-      job.next = 0
-      job.pass++
-    }
-    if (job.pass > conf.bounces) {
-      job.running = false
-    }
-  })
-}
+const { startBake, stepBake } = makeGI(renderer, scene, probeconf)
 
 // swapping to use a render pipeline, droping renderer.render(scene, camera), so AO etc. can happen.
 const prePass = pass(scene, camera)

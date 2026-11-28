@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { LightProbeGrid } from "three/addons/lighting/LightProbeGrid.js";
 import { max, exp, pass, mrt, normalView, builtinAOContext, screenUV, uniform, mix, convertToTexture, vec4, float, smoothstep, color, vec3 } from "three/tsl";
 import { ao } from "three/addons/tsl/display/GTAONode.js";
@@ -9,37 +8,11 @@ import { dof } from "three/addons/tsl/display/DepthOfFieldNode.js";
 // import { ClusteredLighting } from "three/addons/lighting/ClusteredLighting.js";
 import GUI from "lil-gui";
 import { makeWorld } from "./world.js";
-
-// basic setup
-
-const canvas = document.querySelector("#scene")
-const hdrCapable = window.matchMedia("(dynamic-range: high)").matches
-const sdrToneMapping = THREE.AgXToneMapping
-const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, outputType: hdrCapable ? THREE.HalfFloatType : undefined })
-
-renderer.setPixelRatio(1) // disable retina rendering: renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-renderer.setSize(1920, 1080, false)
-renderer.setClearColor(0x000000) // this contributes to GI lighting
-// renderer.lighting = new ClusteredLighting()
-renderer.shadowMap.enabled = true
-renderer.shadowMap.type = THREE.VSMShadowMap
-renderer.toneMapping = hdrCapable ? THREE.NoToneMapping : sdrToneMapping
-renderer.toneMappingExposure = 0.97
+import { renderer, canvas, hdrCapable, sdrToneMapping } from "./renderer.js";
+import { makeCamera } from "./camera.js";
 
 const scene = new THREE.Scene()
-const camera = new THREE.PerspectiveCamera(75, (16/9), 0.1, 1000)
-camera.position.set(0, 3, 3);
-camera.lookAt(0, 1, 0);
-
-const controls = new OrbitControls(camera, canvas)
-controls.target.set(0, 0, 0)
-controls.enableDamping = true
-
-window.addEventListener('resize', () => {
-  camera.aspect = canvas.clientWidth / canvas.clientHeight
-  camera.updateProjectionMatrix()
-})
-
+const { camera, controls } = makeCamera(canvas)
 const { lighta, lightb } = makeWorld(scene)
 
 // global illumination

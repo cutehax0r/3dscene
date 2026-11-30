@@ -2,12 +2,26 @@
 // Ultimately this is going to be replaced by loading a model created in blender.
 import * as THREE from "three";
 import { reflector } from "three/tsl";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 
 // START REPLACING WITH GLB HERE
 
-export function makeWorld(scene) {
-  return makeJSWorld(scene)
+export async function makeWorld(scene) {
+  await makeGLBWorld(scene, "worldtest.glb")
+  return makeJSLights(scene)
+}
+
+async function makeGLBWorld(scene, url) {
+  const gltf = await new GLTFLoader().loadAsync(url)
+  gltf.scene.traverse((obj) => {
+    if (obj.isMesh) {
+      obj.castShadow = true
+      obj.receiveShadow = true
+    }
+  })
+  scene.add(gltf.scene)
+  return gltf
 }
 // END REPLACING WITH GLB HERE
 
@@ -160,7 +174,10 @@ function makeJSWorld(scene) {
   scene.add(mirrorFrame(1.55, 1.25, -1.499, 0.25, 0.08))
   scene.add(mirror(1.55, 1.25, -1.499, 0.26))
 
-  // lighting
+  return makeJSLights(scene)
+}
+
+function makeJSLights(scene) {
   const lighta = light(-2.6, 1.5, 0, 0xffaa99, 2.2, 5, .5)
   const lightb = light(2.6, 1.5, 0, 0x99aaff, 1.75, 5, .5)
   scene.add(lighta)

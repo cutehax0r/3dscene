@@ -9,7 +9,7 @@ import { makeGUI } from "./gui.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
-const { lighta, lightb } = makeWorld(scene)  // TODO: unyuck
+const { lighta, lightb } = await makeWorld(scene)  // TODO: unyuck
 
 await renderer.init()
 // TODO: make these load from the scene. They have to be placed 'by hand' otherwise rooms will leak

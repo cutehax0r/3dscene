@@ -3,6 +3,14 @@
 import * as THREE from "three";
 import { reflector } from "three/tsl";
 
+
+// START REPLACING WITH GLB HERE
+
+export function makeWorld(scene) {
+  return makeJSWorld(scene)
+}
+// END REPLACING WITH GLB HERE
+
 // some funcs for making stuff
 function light(x,y,z, color, intensity, distance, decay) {
   const lamp = new THREE.SpotLight(color, intensity, distance, 1.2, 0.5, decay)
@@ -111,7 +119,7 @@ function mirror(x,y,z, d) {
   return mesh
 }
 
-export function makeWorld(scene) {
+function makeJSWorld(scene) {
   // geometry
   scene.add(wall(0, .75, 0, 6.1, 0.1, 3))
 

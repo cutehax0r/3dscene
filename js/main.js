@@ -9,7 +9,7 @@ import { makeGUI } from "./gui.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
-const { lighta, lightb } = await makeWorld(scene)  // TODO: unyuck
+const { lights } = await makeWorld(scene)
 
 await renderer.init()
 // TODO: make these load from the scene. They have to be placed 'by hand' otherwise rooms will leak
@@ -28,5 +28,5 @@ renderer.setAnimationLoop(() => {
   pipeline.render()
 })
 
-// TODO: unyuck. There has got to be a better way to do all this.
-makeGUI({ lighta, lightb, startBake, setHdr })
+// We'll start building up settings here
+makeGUI({ lights, startBake, setHdr })

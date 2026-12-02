@@ -16,12 +16,15 @@ import { hdrCapable } from "./renderer.js";
 // For now you just have to pass in all the stuff that you to control with the UI
 // maybe just pass in the whole renderer?
 
-export function makeGUI({ lighta, lightb, startBake, setHdr }) {
+export function makeGUI({ lights, startBake, setHdr }) {
   const gui = new GUI()
   const lightFolder = gui.addFolder("Lights")
 
-  lightFolder.add(lighta, "intensity", 0, 10).name("light a").onFinishChange(startBake)
-  lightFolder.add(lightb, "intensity", 0, 10).name("light b").onFinishChange(startBake)
+  lights.forEach((light, i) => {
+    lightFolder.add(light, "intensity", 0, 10)
+      .name(light.name || `light ${i + 1}`)
+      .onFinishChange(startBake)
+  })
 
   const renderOpts = { hdr: true }
   const renderFolder = gui.addFolder("Render").close()

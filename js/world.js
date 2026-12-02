@@ -8,20 +8,35 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // START REPLACING WITH GLB HERE
 
 export async function makeWorld(scene) {
-  await makeGLBWorld(scene, "worldtest.glb")
-  return makeJSLights(scene)
+  return makeGLBWorld(scene, "worldtest.glb")
+}
+
+function setupShadow(lamp) {
+  lamp.castShadow = true
+  lamp.shadow.mapSize.set(4096, 4096)
+  lamp.shadow.bias = -0.0004
+  lamp.shadow.normalBias = 0.04
+  lamp.shadow.radius = 4
+  lamp.shadow.blurSamples = 16
+  lamp.shadow.camera.near = 0.1
+  lamp.shadow.camera.far = 12
 }
 
 async function makeGLBWorld(scene, url) {
   const gltf = await new GLTFLoader().loadAsync(url)
+  const lights = []
   gltf.scene.traverse((obj) => {
     if (obj.isMesh) {
       obj.castShadow = true
       obj.receiveShadow = true
     }
+    if (obj.isLight) {
+      setupShadow(obj)
+      lights.push(obj)
+    }
   })
   scene.add(gltf.scene)
-  return gltf
+  return { lights }
 }
 // END REPLACING WITH GLB HERE
 
@@ -180,8 +195,10 @@ function makeJSWorld(scene) {
 function makeJSLights(scene) {
   const lighta = light(-2.6, 1.5, 0, 0xffaa99, 2.2, 5, .5)
   const lightb = light(2.6, 1.5, 0, 0x99aaff, 1.75, 5, .5)
+  lighta.name = "light a"
+  lightb.name = "light b"
   scene.add(lighta)
   scene.add(lightb)
 
-  return { lighta, lightb }
+  return { lights: [lighta, lightb] }
 }

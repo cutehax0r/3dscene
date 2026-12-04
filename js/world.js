@@ -29,6 +29,7 @@ async function makeGLBWorld(scene, url) {
   const gltf = await new GLTFLoader().loadAsync(url)
   const lights = []
   const probes = []
+  const zones = []
   gltf.scene.updateMatrixWorld(true)
   gltf.scene.traverse((obj) => {
     if (obj.isMesh) {
@@ -38,6 +39,16 @@ async function makeGLBWorld(scene, url) {
     if (obj.isLight) {
       setupShadow(obj)
       lights.push(obj)
+    }
+    if (obj.name.startsWith("gr_")) {
+      const loc = obj.getWorldPosition(new THREE.Vector3())
+      const half = obj.getWorldScale(new THREE.Vector3())
+      zones.push({
+        loc: loc.toArray(),
+        size: half.multiplyScalar(2).toArray(),
+        density: obj.userData.density ?? 1,
+        steps: obj.userData.steps ?? 24,
+      })
     }
     if (obj.name.startsWith("gi_")) {
       const loc = obj.getWorldPosition(new THREE.Vector3())
@@ -52,7 +63,7 @@ async function makeGLBWorld(scene, url) {
     }
   })
   scene.add(gltf.scene)
-  return { lights, probes }
+  return { lights, probes, zones }
 }
 // END REPLACING WITH GLB HERE
 

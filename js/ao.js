@@ -19,5 +19,5 @@ export function makeAO(scene, camera) {
     aoAmount.value = on ? aoStrength : 0
   }
 
-  return { context, setAO }
+  return { context, setAO, prePass }
 }

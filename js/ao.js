@@ -1,4 +1,4 @@
-import { pass, mrt, normalView, builtinAOContext, screenUV, mix, convertToTexture } from "three/tsl";
+import { pass, mrt, uniform, normalView, builtinAOContext, screenUV, mix, convertToTexture } from "three/tsl";
 import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { denoise } from "three/addons/tsl/display/DenoiseNode.js";
 
@@ -11,5 +11,13 @@ export function makeAO(scene, camera) {
 
   const aoDenoised = convertToTexture(denoise(aoPass.getTextureNode(), prePass.getTextureNode("depth"), prePass.getTextureNode(), camera))
 
-  return builtinAOContext(mix(1, aoDenoised.sample(screenUV).r, 0.75)) // tone down AO a bit, 0.75 just looks nicer
+  const aoStrength = 0.75 // tone down AO a bit, 0.75 just looks nicer
+  const aoAmount = uniform(aoStrength)
+  const context = builtinAOContext(mix(1, aoDenoised.sample(screenUV).r, aoAmount))
+
+  function setAO(on) {
+    aoAmount.value = on ? aoStrength : 0
+  }
+
+  return { context, setAO }
 }

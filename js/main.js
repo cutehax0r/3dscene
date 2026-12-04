@@ -9,18 +9,12 @@ import { makeGUI } from "./gui.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
-const { lights } = await makeWorld(scene)
+const { lights, probes: probeconf } = await makeWorld(scene)
 
 await renderer.init()
-// TODO: make these load from the scene. They have to be placed 'by hand' otherwise rooms will leak
-// into each-other through walls.
-const probeconf = [
-  {loc: [-1.55, 1.3, 0], size: [2.9, 1.1, 3.2], count: [6, 3, 5], bakerate: 0.5, bounces: 1}, // room 1
-  {loc: [1.55, 1.3, 0], size: [2.9, 1.1, 3.2], count: [6, 3, 5], bakerate: 0.5, bounces: 1} // room 2
-]
-const { startBake, stepBake } = makeGI(renderer, scene, probeconf)
+const { startBake, stepBake, setProbesVisible, setGI } = makeGI(renderer, scene, probeconf)
 
-const { pipeline, setHdr } = makePost(renderer, scene, camera)
+const { pipeline, setHdr, setAO } = makePost(renderer, scene, camera)
 
 renderer.setAnimationLoop(() => {
   controls.update()
@@ -29,4 +23,4 @@ renderer.setAnimationLoop(() => {
 })
 
 // We'll start building up settings here
-makeGUI({ lights, startBake, setHdr })
+makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, setAO })

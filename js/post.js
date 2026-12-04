@@ -7,7 +7,7 @@ import { makeAO } from "./ao.js";
 
 export function makePost(renderer, scene, camera) {
   // swapping to use a render pipeline, droping renderer.render(scene, camera), so AO etc. can happen.
-  const aoContext = makeAO(scene, camera)
+  const { context: aoContext, setAO } = makeAO(scene, camera)
 
   const scenePass = pass(scene, camera)
   scenePass.contextNode = aoContext
@@ -46,5 +46,5 @@ export function makePost(renderer, scene, camera) {
     pipeline.needsUpdate = true
   }
 
-  return { pipeline, setHdr }
+  return { pipeline, setHdr, setAO }
 }

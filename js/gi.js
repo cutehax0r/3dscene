@@ -5,7 +5,7 @@ export function makeGI(renderer, scene, probeconf) {
   const probes = probeconf.map((grid) => {
     const g = new LightProbeGrid(...grid.size, ...grid.count)
     g.position.set(...grid.loc)
-    g.bake(renderer, scene, { cubemapSize: 8, near: 0.05, far: 10, bounces: grid.bounces })
+    g.bake(renderer, scene, { cubemapSize: 8, near: 0.05, far: 12, bounces: grid.bounces })
     return g
   })
   probes.forEach((g) => scene.add(g))

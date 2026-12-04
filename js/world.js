@@ -11,7 +11,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 // START REPLACING WITH GLB HERE
 export async function makeWorld(scene) {
-  return makeGLBWorld(scene, "worldtest.glb")
+  return makeGLBWorld(scene, "world.glb")
 }
 
 function setupShadow(lamp) {

@@ -16,7 +16,7 @@ import { hdrCapable } from "./renderer.js";
 // For now you just have to pass in all the stuff that you to control with the UI
 // maybe just pass in the whole renderer?
 
-export function makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, setAO }) {
+export function makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, setAO, setGodRays, setGodRayDensity }) {
   const gui = new GUI()
   const lightFolder = gui.addFolder("Lights")
 
@@ -26,11 +26,13 @@ export function makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, se
       .onFinishChange(startBake)
   })
 
-  const renderOpts = { hdr: true, probes: false, gi: true, ao: true }
+  const renderOpts = { hdr: true, probes: false, gi: true, ao: true, rays: true, rayDensity: 1 }
   const renderFolder = gui.addFolder("Render").close()
   renderFolder.add(renderOpts, "hdr").name("hdr output").onChange(setHdr)
   renderFolder.add(renderOpts, "gi").name("global illumination").onChange(setGI)
   renderFolder.add(renderOpts, "ao").name("ambient occlusion").onChange(setAO)
   renderFolder.add(renderOpts, "probes").name("show light probes").onChange(setProbesVisible)
+  renderFolder.add(renderOpts, "rays").name("god rays").onChange(setGodRays)
+  renderFolder.add(renderOpts, "rayDensity", 0, 5).name("god ray density").onChange(setGodRayDensity)
   return gui
 }

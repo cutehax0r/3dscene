@@ -23,7 +23,9 @@ export function makeFog(zones, lights, camera, prePass) {
   })
 
   // the lights stay parented to the world scene, the fog scene only borrows them to light the volume
-  lights.forEach((light) => fogScene.children.push(light))
+  lights
+    .filter((light) => light.userData.godrays !== false && light.userData.godrays !== 0)
+    .forEach((light) => fogScene.children.push(light))
 
   const fogPass = pass(fogScene, camera)
   const fogColor = fogPass.getTextureNode().rgb.mul(amount)

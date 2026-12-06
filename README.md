@@ -78,7 +78,7 @@ this gets something visible quickly while you clean up the mess.
 * `make unrelease v#.#.#` Delete a release, something buggy, dangerous, etc.
 
 * `make unpublish TAG`. Remove an image from the container repository. **TAG** can be found with
-  Likely coupled with `make unrelease` or just to clean up stale used for testing.
+Likely coupled with `make unrelease` or just to clean up stale used for testing.
 
 #### Other/Misc commands
 
@@ -87,7 +87,46 @@ this gets something visible quickly while you clean up the mess.
 * `make image` build the container using Podman.
 * `make published` list the containers tagged on the private repository
 * `make clean-tags` tidy up old containers. You may need to run `registry garbage-collect` to clean
-  up deleted container tags.
+up deleted container tags.
+
+## World Building
+The expectation is that models are created in blender, exported as GLTF, and then loaded into the
+scene. `world.js` `makeWorld()` covers that because you're likely to need multiple models with some
+special configuration to wire up 'fancy stuff' that doesn't export cleanly.
+
+### Blender notes
+
+### Global illumination
+* light probes grids are defined by creating an empty cube and then setting some custom properties:
+  * `name` the empty cube with the `gi_` prefix so the javascript can detect it. You may have multiple
+  light probe volumes
+  * `bounces` integer, how many bounces do the probes make when updating.
+  * `bakerate` float, 1.0 = 100%. Percentage of the probes update in a single frame. A single bounces
+  for all probes is 100% so if you want to update all probes with 3 bounces, set this to 300%.
+  * `count `array of integers. The number of probes along the x, y, z axis inside the volume.
+
+### Volumetric Lighting (God rays)
+* volumetric lighting fog areas are defined by creating an empty cube and setting some custom
+properties:
+  * `name` the empty cube with the `vol_` prefix so the javascript can detect it. You can have multiple
+  * Lights in the scene can be configured to cast (or not cast) god rays by setting a custom property
+    on the light (light properties panel, not object properties panel). The name is `godrays` and
+  it's a boolean: true = on, the default is on so add and set to false to disable.
+
+### Reflections Create a material with the `mirror_` prefix. The javascript will replace that with a
+call to `reflector()`. Reflectors re-render the scene so they are expensive. There is also some
+fiddly issues with alligning the axis. Blender does x/y for the horizontal plane with z=up.  threejs
+is running with x/z for the horizontal plane and y = up.  Conversion doesn't happen on export so
+this may be fragile.
+
+### Export GLTF
+To get the blender objects they must be expected as GLTF/GLB 2.0. Make sure to choose the following
+options in the export:
+  * Include: Data:
+    * Custom properties
+    * Punctual Lights
+  * Data: Lighting Mode:
+    * Unitless
 
 ## Todo List
 
@@ -96,6 +135,5 @@ There are a bunch of things I use in almost everything I do:
 * Environmental lighting
 * Particle systems with some common effects
 * Weather effects
-* Common texture types
 
 Etc.

@@ -40,7 +40,7 @@ async function makeGLBWorld(scene, url) {
       setupShadow(obj)
       lights.push(obj)
     }
-    if (obj.name.startsWith("gr_")) {
+    if (obj.name.startsWith("vol_")) {
       const loc = obj.getWorldPosition(new THREE.Vector3())
       const half = obj.getWorldScale(new THREE.Vector3())
       zones.push({

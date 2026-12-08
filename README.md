@@ -113,11 +113,9 @@ properties:
     on the light (light properties panel, not object properties panel). The name is `godrays` and
   it's a boolean: true = on, the default is on so add and set to false to disable.
 
-### Reflections Create a material with the `mirror_` prefix. The javascript will replace that with a
-call to `reflector()`. Reflectors re-render the scene so they are expensive. There is also some
-fiddly issues with alligning the axis. Blender does x/y for the horizontal plane with z=up.  threejs
-is running with x/z for the horizontal plane and y = up.  Conversion doesn't happen on export so
-this may be fragile.
+### Reflections
+* Create a material with the `mirror_` prefix. The javascript will replace that with a call to
+`reflector()`. Reflectors re-render the scene so they are expensive.
 
 ### Export GLTF
 To get the blender objects they must be expected as GLTF/GLB 2.0. Make sure to choose the following

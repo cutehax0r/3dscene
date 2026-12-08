@@ -36,10 +36,25 @@ async function makeGLBWorld(scene, url) {
       obj.castShadow = true
       obj.receiveShadow = true
     }
+    // 'reflective' materials need to be mapped to the 'reflector',
+    // we also have to fix the normal direction because blender can't be trusted
+    if (obj.isMesh && obj.material.name.startsWith("mirror_")) {
+      const reflection = reflector()
+      reflection.target.rotation.x = -Math.PI / 2
+      obj.material = new THREE.MeshBasicNodeMaterial({ colorNode: reflection })
+      obj.add(reflection.target)
+      reflection.reflector.updateBeforeType = "none"
+      obj.userData.mirror = reflection.reflector
+    }
+    // lights need to be setup as shadow casters but  we're also adding them to lights so the debug
+    // array can handle it.  we probably need a 'should shadow' property' to have better control as
+    // not every light should be a shadow caster - it gets expensive.
     if (obj.isLight) {
       setupShadow(obj)
       lights.push(obj)
     }
+    // these are our 'volumetric lighting zones'. they'll gain some config properties eventually but
+    // for now they're just going into the debug menu so they can be tweaked
     if (obj.name.startsWith("vol_")) {
       const loc = obj.getWorldPosition(new THREE.Vector3())
       const half = obj.getWorldScale(new THREE.Vector3())
@@ -50,6 +65,8 @@ async function makeGLBWorld(scene, url) {
         steps: obj.userData.steps ?? 24,
       })
     }
+    // these are our "GI light probe zones" - define them as empty cubes in blender and then we'll
+    // convert these into probe grids.
     if (obj.name.startsWith("gi_")) {
       const loc = obj.getWorldPosition(new THREE.Vector3())
       const half = obj.getWorldScale(new THREE.Vector3())

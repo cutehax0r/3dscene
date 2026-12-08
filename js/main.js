@@ -14,6 +14,8 @@ const { camera, controls } = makeCamera(canvas)
 const { lights, probes: probeconf, zones } = await makeWorld(scene)
 
 await renderer.init()
+const mirrors = []
+scene.traverse((o) => o.userData.mirror && mirrors.push(o))
 const { startBake, stepBake, setProbesVisible, setGI } = makeGI(renderer, scene, probeconf)
 
 const { pipeline, setHdr, setAO, setGodRays, setGodRayDensity } = makePost(renderer, scene, camera, zones, lights)
@@ -21,6 +23,8 @@ const { pipeline, setHdr, setAO, setGodRays, setGodRayDensity } = makePost(rende
 renderer.setAnimationLoop(() => {
   controls.update()
   stepBake()
+  // mirrors need to render the scene from their perspective
+  mirrors.forEach((m) => m.userData.mirror.updateBefore({ scene, camera, renderer, material: m.material }))
   pipeline.render()
 })
 

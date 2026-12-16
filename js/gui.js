@@ -1,5 +1,6 @@
 import GUI from "lil-gui";
 import { hdrCapable } from "./renderer.js";
+import { settings } from "./settings.js";
 
 // TODO: This is kinda terrible. I think what needs to happen is a total redesign.
 // Like maybe we can build a GUI with debug tools for frame timing etc.
@@ -26,7 +27,7 @@ export function makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, se
       .onFinishChange(startBake)
   })
 
-  const renderOpts = { hdr: true, probes: false, gi: true, ao: true, rays: true, rayDensity: 1 }
+  const renderOpts = { hdr: hdrCapable, probes: false, gi: true, ao: settings.ao.enabled, rays: true, rayDensity: 1 }
   const renderFolder = gui.addFolder("Render").close()
   renderFolder.add(renderOpts, "hdr").name("hdr output").onChange(setHdr)
   renderFolder.add(renderOpts, "gi").name("global illumination").onChange(setGI)

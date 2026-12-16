@@ -14,4 +14,4 @@ renderer.setClearColor(0x000000) // this contributes to GI lighting
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.VSMShadowMap
 renderer.toneMapping = hdrCapable ? THREE.NoToneMapping : sdrToneMapping
-renderer.toneMappingExposure = 0.97
+renderer.toneMappingExposure = settings.exposure

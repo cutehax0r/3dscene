@@ -1,25 +1,64 @@
 {
+  "_NOTES":[
+    "_default settings are inherited",
+    "they cover the post processing effects bloom strength, etc.",
+    "they can be overridden in the presets if you like"
+  ],
   "quality": "medium",
+  "_default": {
+    "fov": 75,
+    "exposure": 0.97,
+    "tint": [1, 0.95, 0.9],
+    "shoulder": {
+      "start": 0.8,
+      "headroom": 3
+    },
+    "vignette": {
+      "radius": 2,
+      "strength": 0.35
+    },
+    "dof": {
+      "enabled": true,
+      "focusDistance": 4,
+      "focalLength": 6,
+      "bokeh": 0.1
+    },
+    "bloom": {
+      "enabled": true,
+      "strength": 0.75,
+      "radius": 0.5,
+      "threshold": 0.5,
+      "smoothWidth": 1.5,
+      "spread": 1.1
+    },
+    "ao": {
+      "enabled": true,
+      "strength": 0.75,
+      "radius": 0.25,
+      "samples": 16,
+      "resolutionScale": 0.5,
+      "denoise": 0.93
+    }
+  },
   "presets": {
     "low": {
       "resolution": [1280, 720],
       "hdr": false,
-      "fov": 75
+      "dof": { "enabled": false },
+      "ao": { "enabled": false }
     },
     "medium": {
       "resolution": [1920, 1080],
-      "hdr": "auto",
-      "fov": 75
+      "hdr": "auto"
     },
     "high": {
       "resolution": [2560, 1440],
-      "hdr": "auto",
-      "fov": 75
+      "hdr": "auto"
     },
     "max": {
       "resolution": [3840, 2160],
       "hdr": true,
-      "fov": 75
+      "ao": { "samples": 32, "resolutionScale": 1 }
     }
   }
 }

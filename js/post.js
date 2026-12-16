@@ -42,6 +42,16 @@ export function makePost(renderer, scene, camera, zones, lights) {
     .add(vec4(fogColor, 0))
     .mul(vec4(tint, 1))
 
+  // this is a highlight rolloff. In HDR there's not tone mapping so a pixel can be 10x or 500x bright.
+  // this squishes them down to something sane.
+  // peak is the brightest pixel - so rgb(500000,500,100) uses the super-bright red
+  // shoulderstart (aka knee) is where we start doing our roll off (80% in default settings)
+  // shoulderheadroom is how much over max brightness we allow a pixel to get (if 1 is normal max, 3 is headroom in default settings)
+  // shoulderrange is the gap between start and headroom 2.2
+  // over is the distance between 'start' and 'headroom' of the brightest pixel
+  // the roll is done with an exponential curve: `headroom * (1-e^(-over/range))`
+  // so at 0..0.8, everything tracks linearly. 1.0 -> .99, 3 -> 2.2, 10 -> 2.99. 500 -> 3.0
+  // so only things over 100% white should end up 'hdr', but they shouldn't be stupidly bright
   const shoulderStart = settings.shoulder.start
   const shoulderHeadroom = settings.shoulder.headroom
   const peak = max(max(graded.r, graded.g), graded.b)

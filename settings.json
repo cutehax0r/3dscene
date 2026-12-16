@@ -1,26 +1,21 @@
 {
-  // default quality for web view
   "quality": "medium",
   "presets": {
-    // phones and stuff
     "low": {
       "resolution": [1280, 720],
       "hdr": false,
       "fov": 75
     },
-    // default for webview
     "medium": {
       "resolution": [1920, 1080],
       "hdr": "auto",
       "fov": 75
     },
-    // maybe your tv or like a dashboard or something
     "high": {
       "resolution": [2560, 1440],
       "hdr": "auto",
       "fov": 75
     },
-    // intended for 'offline rendering' - making videos
     "max": {
       "resolution": [3840, 2160],
       "hdr": true,

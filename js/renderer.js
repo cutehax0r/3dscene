@@ -11,7 +11,7 @@ renderer.setSize(...settings.resolution, false)
 canvas.style.aspectRatio = `${settings.resolution[0]} / ${settings.resolution[1]}`
 renderer.setClearColor(0x000000) // this contributes to GI lighting
 // renderer.lighting = new ClusteredLighting()
-renderer.shadowMap.enabled = true
+renderer.shadowMap.enabled = settings.shadows.mode !== "off"
 renderer.shadowMap.type = THREE.VSMShadowMap
 renderer.toneMapping = hdrCapable ? THREE.NoToneMapping : sdrToneMapping
 renderer.toneMappingExposure = settings.exposure

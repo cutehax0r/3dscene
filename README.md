@@ -104,6 +104,8 @@ special configuration to wire up 'fancy stuff' that doesn't export cleanly.
   * `bakerate` float, 1.0 = 100%. Percentage of the probes update in a single frame. A single bounces
   for all probes is 100% so if you want to update all probes with 3 bounces, set this to 300%.
   * `count `array of integers. The number of probes along the x, y, z axis inside the volume.
+  * for 'emmissive materials' be sure to manage backface culling (camera) in Blender when exporting
+    the GLTF so that light probes that 'clip' geometry don't cause light leaks.
 
 ### Volumetric Lighting (God rays)
 * volumetric lighting fog areas are defined by creating an empty cube and setting some custom
@@ -112,6 +114,14 @@ properties:
   * Lights in the scene can be configured to cast (or not cast) god rays by setting a custom property
     on the light (light properties panel, not object properties panel). The name is `godrays` and
   it's a boolean: true = on, the default is on so add and set to false to disable.
+
+### Shadows
+* Lights can be configured to cast (or not cast) shadows by setting a custom property on the light
+  (light properties panel, not object properties panel). The name is `shadow` and it's a boolean:
+  * `true` the light always casts shadows, unless shadows are turned off in the settings.
+  * `false` the light never casts shadows, whatever the settings say.
+  * not set: the light follows the `shadows.mode` setting: `off` (no shadows), `auto` (only lights
+    with `shadow` set to true), or `force` (every light except those set to false).
 
 ### Reflections
 * Create a material with the `mirror_` prefix. The javascript will replace that with a call to

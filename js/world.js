@@ -1,31 +1,29 @@
 import * as THREE from "three";
 import { reflector } from "three/tsl";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { settings } from "./settings.js";
 
-// Some notes about materials going to blenderland
-// wall: new THREE.MeshStandardMaterial({ color: 0xeeeeee, metalness: 0.01, roughness: 0.5 })
-// pool: new THREE.MeshStandardMaterial({ color: 0x000000, emissive: c, emissiveIntensity: i, roughness: 0.2 })
-// knot: new THREE.MeshStandardMaterial({ color: 0xeeeeee, metalness: 0.01, roughness: 0.15, envMapIntensity: 1.0 })
-// frame: new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.6, roughness: 0.35 })
-// mirror: const reflection = reflector(); new THREE.MeshBasicNodeMaterial({ colorNode: reflection }); mesh.add(reflection.target)
-
-// START REPLACING WITH GLB HERE
-export async function makeWorld(scene) {
-  return makeGLBWorld(scene, "world.glb")
+function wantsShadow(lamp) {
+  const flag = lamp.userData.shadow
+  if (settings.shadows.mode === "off" || flag === false || flag === 0) return false
+  return settings.shadows.mode === "force" || flag === true || flag === 1
 }
 
 function setupShadow(lamp) {
-  lamp.castShadow = true
-  lamp.shadow.mapSize.set(4096, 4096)
+  if (!lamp.shadow) return
+  lamp.castShadow = wantsShadow(lamp)
+  if (!lamp.castShadow) return
+  const { mapSize, radius, blurSamples } = settings.shadows
+  lamp.shadow.mapSize.set(mapSize, mapSize)
   lamp.shadow.bias = -0.0004
   lamp.shadow.normalBias = 0.04
-  lamp.shadow.radius = 4
-  lamp.shadow.blurSamples = 16
+  lamp.shadow.radius = radius / 100 * mapSize
+  lamp.shadow.blurSamples = blurSamples
   lamp.shadow.camera.near = 0.1
   lamp.shadow.camera.far = 32
 }
 
-async function makeGLBWorld(scene, url) {
+async function makeWorld(scene, url) {
   const gltf = await new GLTFLoader().loadAsync(url)
   const lights = []
   const probes = []
@@ -46,9 +44,8 @@ async function makeGLBWorld(scene, url) {
       reflection.reflector.updateBeforeType = "none"
       obj.userData.mirror = reflection.reflector
     }
-    // lights need to be setup as shadow casters but  we're also adding them to lights so the debug
-    // array can handle it.  we probably need a 'should shadow' property' to have better control as
-    // not every light should be a shadow caster - it gets expensive.
+    // lights are setup as shadow casters according to the shadow settings and their own `shadow`
+    // property, we're also adding them to lights so the debug array can handle it.
     if (obj.isLight) {
       setupShadow(obj)
       lights.push(obj)
@@ -82,5 +79,3 @@ async function makeGLBWorld(scene, url) {
   scene.add(gltf.scene)
   return { lights, probes, zones }
 }
-// END REPLACING WITH GLB HERE
-

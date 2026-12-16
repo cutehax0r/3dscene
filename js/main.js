@@ -11,7 +11,7 @@ import { makeGUI } from "./gui.js";
 
 const scene = new THREE.Scene()
 const { camera, controls } = makeCamera(canvas)
-const { lights, probes: probeconf, zones } = await makeWorld(scene)
+const { lights, probes: probeconf, zones } = await makeWorld(scene, "world.glb")
 
 await renderer.init()
 const mirrors = []

@@ -1,9 +1,4 @@
 {
-  "_NOTES":[
-    "_default settings are inherited",
-    "they cover the post processing effects bloom strength, etc.",
-    "they can be overridden in the presets if you like"
-  ],
   "quality": "medium",
   "_default": {
     "fov": 75,
@@ -44,6 +39,12 @@
       "cubemapSize": 8,
       "bounces": null,
       "bakeRate": null
+    },
+    "shadows": {
+      "mode": "force",
+      "mapSize": 4096,
+      "radius": 0.1,
+      "blurSamples": 16
     }
   },
   "presets": {
@@ -52,7 +53,8 @@
       "hdr": false,
       "dof": { "enabled": false },
       "ao": { "enabled": false },
-      "gi": { "density": 0.5, "bounces": 1 }
+      "gi": { "density": 0.5, "bounces": 1 },
+      "shadows": { "mode": "off" }
     },
     "medium": {
       "resolution": [1920, 1080],

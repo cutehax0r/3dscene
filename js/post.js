@@ -6,6 +6,7 @@ import { hdrCapable, sdrToneMapping } from "./renderer.js";
 import { makeAO } from "./ao.js";
 import { makeFog } from "./fog.js";
 import { settings } from "./settings.js";
+import { makeAccumulator } from "./aa.js";
 
 // zones? not a great name but I can't think of anything better
 export function makePost(renderer, scene, camera, zones, lights) {
@@ -64,11 +65,23 @@ export function makePost(renderer, scene, camera, zones, lights) {
 
   const pipeline = new THREE.RenderPipeline(renderer, vec4(mix(vColor, limited, vignette), 1))
 
+  const accumulator = settings.aa.samples > 1 ? makeAccumulator(renderer, camera, pipeline, settings.resolution) : undefined
+
+  function render(beforeSample) {
+    if (!accumulator) {
+      beforeSample()
+      pipeline.render()
+      return
+    }
+    accumulator.render(beforeSample)
+  }
+
   function setHdr(on) {
     hdrAmount.value = on ? 1 : 0
     renderer.toneMapping = on ? THREE.NoToneMapping : sdrToneMapping
     pipeline.needsUpdate = true
+    if (accumulator) accumulator.presentPipeline.needsUpdate = true
   }
 
-  return { pipeline, setHdr, setAO, setGodRays, setGodRayDensity }
+  return { render, setHdr, setAO, setGodRays, setGodRayDensity }
 }

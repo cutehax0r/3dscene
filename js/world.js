@@ -23,7 +23,7 @@ function setupShadow(lamp) {
   lamp.shadow.camera.far = 32
 }
 
-async function makeWorld(scene, url) {
+export async function makeWorld(scene, url) {
   const gltf = await new GLTFLoader().loadAsync(url)
   const lights = []
   const probes = []

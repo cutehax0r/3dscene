@@ -18,14 +18,13 @@ const mirrors = []
 scene.traverse((o) => o.userData.mirror && mirrors.push(o))
 const { startBake, stepBake, setProbesVisible, setGI } = makeGI(renderer, scene, probeconf)
 
-const { pipeline, setHdr, setAO, setGodRays, setGodRayDensity } = makePost(renderer, scene, camera, zones, lights)
+const { render, setHdr, setAO, setGodRays, setGodRayDensity } = makePost(renderer, scene, camera, zones, lights)
 
 renderer.setAnimationLoop(() => {
   controls.update()
   stepBake()
-  // mirrors need to render the scene from their perspective
-  mirrors.forEach((m) => m.userData.mirror.updateBefore({ scene, camera, renderer, material: m.material }))
-  pipeline.render()
+  // mirrors need to render the scene from their perspective, once per jittered sample
+  render(() => mirrors.forEach((m) => m.userData.mirror.updateBefore({ scene, camera, renderer, material: m.material })))
 })
 
 // Debug UI for lighting stuff

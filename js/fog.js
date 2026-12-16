@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { uniform, float, screenUV, screenCoordinate, interleavedGradientNoise, pass } from "three/tsl";
+import { uniform, float, vec2, screenUV, screenCoordinate, interleavedGradientNoise, pass } from "three/tsl";
+import { sampleIndex } from "./aa.js";
 
 export function makeFog(zones, lights, camera, prePass) {
   const density = uniform(1)
@@ -10,7 +11,7 @@ export function makeFog(zones, lights, camera, prePass) {
   zones.forEach((zone) => {
     const material = new THREE.VolumeNodeMaterial()
     material.steps = zone.steps
-    material.offsetNode = interleavedGradientNoise(screenCoordinate)
+    material.offsetNode = interleavedGradientNoise(screenCoordinate.add(sampleIndex.mul(vec2(37, 17))))
     material.depthNode = depth
     material.scatteringNode = () => density.mul(float(zone.density)).mul(100)
     material.blending = THREE.AdditiveBlending

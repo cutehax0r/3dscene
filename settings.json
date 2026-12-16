@@ -40,6 +40,9 @@
       "bounces": null,
       "bakeRate": null
     },
+    "aa": {
+      "samples": 1
+    },
     "shadows": {
       "mode": "force",
       "mapSize": 4096,
@@ -63,11 +66,13 @@
     "high": {
       "resolution": [2560, 1440],
       "hdr": "auto",
+      "aa": { "samples": 4 },
       "gi": { "density": 2, "cubemapSize": 16, "bounces": 3 }
     },
     "max": {
       "resolution": [3840, 2160],
       "hdr": true,
+      "aa": { "samples": 8 },
       "ao": { "samples": 32, "resolutionScale": 1 },
       "gi": { "density": 4, "cubemapSize": 32, "bounces": 5, "bakeRate": 1000 }
     }

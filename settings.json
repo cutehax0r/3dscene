@@ -38,6 +38,12 @@
       "samples": 16,
       "resolutionScale": 0.5,
       "denoise": 0.93
+    },
+    "gi": {
+      "density": 1,
+      "cubemapSize": 8,
+      "bounces": null,
+      "bakeRate": null
     }
   },
   "presets": {
@@ -45,7 +51,8 @@
       "resolution": [1280, 720],
       "hdr": false,
       "dof": { "enabled": false },
-      "ao": { "enabled": false }
+      "ao": { "enabled": false },
+      "gi": { "density": 0.5, "bounces": 1 }
     },
     "medium": {
       "resolution": [1920, 1080],
@@ -53,12 +60,14 @@
     },
     "high": {
       "resolution": [2560, 1440],
-      "hdr": "auto"
+      "hdr": "auto",
+      "gi": { "density": 2, "cubemapSize": 16, "bounces": 3 }
     },
     "max": {
       "resolution": [3840, 2160],
       "hdr": true,
-      "ao": { "samples": 32, "resolutionScale": 1 }
+      "ao": { "samples": 32, "resolutionScale": 1 },
+      "gi": { "density": 4, "cubemapSize": 32, "bounces": 5, "bakeRate": 1000 }
     }
   }
 }

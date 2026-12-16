@@ -25,18 +25,30 @@ function parseResolution(text) {
   return w > 0 && h > 0 ? [w, h] : undefined
 }
 
-function parseHdr(text) {
-  return text === "auto" ? "auto" : text === "true" ? true : text === "false" ? false : undefined
+function parseValue(text) {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return text
+  }
 }
 
-const overrides = {
-  resolution: params.has("resolution") ? parseResolution(params.get("resolution")) : undefined,
-  hdr: params.has("hdr") ? parseHdr(params.get("hdr")) : undefined,
-  fov: params.has("fov") && Number(params.get("fov")) > 0 ? Number(params.get("fov")) : undefined,
+function setPath(target, path, value) {
+  const keys = path.split(".")
+  if (keys.some((key) => key === "__proto__" || key === "constructor" || key === "prototype")) return
+  const last = keys.pop()
+  const parent = keys.reduce((node, key) => (node[key] ??= {}), target)
+  parent[last] = value
 }
-const defined = Object.fromEntries(Object.entries(overrides).filter(([, value]) => value !== undefined))
 
-const merged = deepMerge(deepMerge(file._default, file.presets[quality]), defined)
+const overrides = {}
+const resolution = params.has("resolution") ? parseResolution(params.get("resolution")) : undefined
+if (resolution) overrides.resolution = resolution
+params.forEach((value, key) => {
+  if (key !== "quality" && key !== "resolution") setPath(overrides, key, parseValue(value))
+})
+
+const merged = deepMerge(deepMerge(file._default, file.presets[quality]), overrides)
 
 export const settings = deepFreeze({
   ...merged,

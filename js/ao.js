@@ -2,6 +2,7 @@ import { pass, mrt, uniform, normalView, builtinAOContext, screenUV, mix, conver
 import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { denoise } from "three/addons/tsl/display/DenoiseNode.js";
 import { settings } from "./settings.js";
+import { sampleIndex } from "./aa.js";
 
 export function makeAO(scene, camera) {
   const prePass = pass(scene, camera)
@@ -13,8 +14,10 @@ export function makeAO(scene, camera) {
   aoPass.resolutionScale = settings.ao.resolutionScale
   aoPass.radius.value = settings.ao.radius
   aoPass.samples.value = settings.ao.samples
+  aoPass.useTemporalFiltering = settings.aa.samples > 1
 
   const denoisePass = denoise(aoPass.getTextureNode(), prePass.getTextureNode("depth"), prePass.getTextureNode(), camera)
+  denoisePass.index = sampleIndex
   denoisePass.radius.value = settings.ao.denoise / 100 * settings.resolution[1] * settings.ao.resolutionScale
   const aoDenoised = convertToTexture(denoisePass)
 

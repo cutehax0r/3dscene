@@ -18,7 +18,7 @@ const mirrors = []
 scene.traverse((o) => o.userData.mirror && mirrors.push(o))
 const { startBake, stepBake, setProbesVisible, setGI } = makeGI(renderer, scene, probeconf)
 
-const { render, setHdr, setAO, setGodRays, setGodRayDensity } = makePost(renderer, scene, camera, zones, lights)
+const { render, setHdr, setAO, setGodRays, setGodRayDensity, setProjection } = makePost(renderer, scene, camera, zones, lights)
 
 renderer.setAnimationLoop(() => {
   controls.update()
@@ -28,4 +28,4 @@ renderer.setAnimationLoop(() => {
 })
 
 // Debug UI for lighting stuff
-makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, setAO, setGodRays, setGodRayDensity })
+makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, setAO, setGodRays, setGodRayDensity, setProjection })

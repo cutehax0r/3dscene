@@ -40,5 +40,5 @@ export function makeFog(zones, lights, camera, prePass) {
     density.value = value
   }
 
-  return { fogColor, setGodRays, setGodRayDensity }
+  return { fogColor, fogPass, setGodRays, setGodRayDensity }
 }

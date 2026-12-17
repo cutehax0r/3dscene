@@ -20,7 +20,7 @@ export function jitterOffsets(count) {
   return Array.from({ length: count }, (_, i) => [halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5])
 }
 
-export function makeAccumulator(renderer, camera, samplePipeline, size) {
+export function makeAccumulator(renderer, camera, samplePipeline, size, viewSize) {
   const [width, height] = size
   const offsets = jitterOffsets(settings.aa.samples)
   const targetOptions = { type: THREE.HalfFloatType, depthBuffer: false }
@@ -49,7 +49,8 @@ export function makeAccumulator(renderer, camera, samplePipeline, size) {
       // having 'stale' bloom/dof/ao.
       if (i > 0) nodeFrame.update()
       sampleIndex.value = i
-      camera.setViewOffset(width, height, x, y, width, height)
+      const [viewWidth, viewHeight] = viewSize()
+      camera.setViewOffset(viewWidth, viewHeight, x, y, viewWidth, viewHeight)
       beforeSample()
       renderer.setRenderTarget(sampleTarget)
       samplePipeline.render()

@@ -1,7 +1,10 @@
 {
   "quality": "medium",
   "_default": {
-    "fov": 75,
+    "fov": 107,
+    "projection": {
+      "d": 1
+    },
     "exposure": 0.97,
     "tint": [1, 0.95, 0.9],
     "shoulder": {
@@ -57,6 +60,7 @@
     "low": {
       "resolution": [1280, 720],
       "hdr": false,
+      "projection": { "d": 0 },
       "dof": { "enabled": false },
       "ao": { "enabled": false },
       "fog": { "stepScale": 0.5 },

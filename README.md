@@ -111,6 +111,7 @@ special configuration to wire up 'fancy stuff' that doesn't export cleanly.
 * volumetric lighting fog areas are defined by creating an empty cube and setting some custom
 properties:
   * `name` the empty cube with the `vol_` prefix so the javascript can detect it. You can have multiple
+  * `density` controls how strong the fog effect is in the volume, it's a float.
   * Lights in the scene can be configured to cast (or not cast) god rays by setting a custom property
     on the light (light properties panel, not object properties panel). The name is `godrays` and
   it's a boolean: true = on, the default is on so add and set to false to disable.
@@ -136,11 +137,30 @@ options in the export:
   * Data: Lighting Mode:
     * Unitless
 
+## Rendering / Post Processing
+### Anti-aliasing
+### Tone Mapping
+### HDR
+### Depth of Field
+### Bloom
+### Ambient Occlusion
+### Global illumination (gi)
+### Vignette
+### Shadows
+### Panini Projection
+
+## Settings.json Settings.json defines values that are used to control rendering quality. The
+`_default` preset is used as a base, and then custom presets can be defined that inherit from
+default and override properties. For debug purposes you can also override any specific property with
+`?property.name=value` as a query parameter.
+
+You can set a default render quality in the `quality` key in `settings.json`.
+
+
 ## Todo List
 
 There are a bunch of things I use in almost everything I do:
 
-* Environmental lighting
 * Particle systems with some common effects
 * Weather effects
 

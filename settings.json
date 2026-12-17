@@ -40,6 +40,9 @@
       "bounces": null,
       "bakeRate": null
     },
+    "fog": {
+      "stepScale": 1
+    },
     "aa": {
       "samples": 1
     },
@@ -56,6 +59,7 @@
       "hdr": false,
       "dof": { "enabled": false },
       "ao": { "enabled": false },
+      "fog": { "stepScale": 0.5 },
       "gi": { "density": 0.5, "bounces": 1 },
       "shadows": { "mode": "off" }
     },
@@ -67,12 +71,14 @@
       "resolution": [2560, 1440],
       "hdr": "auto",
       "aa": { "samples": 4 },
+      "fog": { "stepScale": 2 },
       "gi": { "density": 2, "cubemapSize": 16, "bounces": 3 }
     },
     "max": {
       "resolution": [3840, 2160],
       "hdr": true,
       "aa": { "samples": 8 },
+      "fog": { "stepScale": 4 },
       "ao": { "samples": 32, "resolutionScale": 1 },
       "gi": { "density": 4, "cubemapSize": 32, "bounces": 5, "bakeRate": 1000 }
     }

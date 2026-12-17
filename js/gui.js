@@ -13,7 +13,7 @@ export function makeGUI({ lights, startBake, setHdr, setProbesVisible, setGI, se
   const projectionOpts = { fov: settings.fov, d: settings.projection.d }
   const projectionFolder = gui.addFolder("Projection")
   const applyProjection = () => setProjection(projectionOpts.fov, projectionOpts.d)
-  projectionFolder.add(projectionOpts, "fov", 30, 175, 1).name("horizontal fov").onChange(applyProjection)
+  projectionFolder.add(projectionOpts, "fov", 15, 150, 1).name("horizontal fov").onChange(applyProjection)
   projectionFolder.add(projectionOpts, "d", 0, 1, 0.01).name("panini").onChange(applyProjection)
   return gui
 }

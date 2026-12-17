@@ -141,6 +141,18 @@ options in the export:
 ### Anti-aliasing
 ### Tone Mapping
 ### HDR
+HDR is a bit of a mine field. There's no good way to know what the display is capable of so you
+really need to just hope for the best. For a macbook at mid-brightness you'll be around 300 nits so
+a headroom of 3 means we can have max SDR brightness at around 900 nits - just shy of the peak full
+screen brightness of 1000.
+
+A TV might be able to do 10,000 for a tiny area but something like 3000 over a 10% window is
+probably the upper end for a pretty good UHD screen with SDR white at around 600 nits. This means
+you might want to do ~5x headroom here.
+
+Normal SDR content usually targets 203 nits for full white, then most scenes set 1000 for 'bright',
+but might do that inside a 4000-max container for very rare specular highlights. Choosing good
+defaults here is going to need some work.
 ### Depth of Field
 ### Bloom
 ### Ambient Occlusion

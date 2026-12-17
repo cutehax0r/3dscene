@@ -16,7 +16,7 @@
       "enabled": true,
       "focusDistance": 4,
       "focalLength": 6,
-      "bokeh": 0.1
+      "bokeh": 0.3
     },
     "bloom": {
       "enabled": true,
